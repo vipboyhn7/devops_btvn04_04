@@ -1,8 +1,4 @@
-version: '3.8'
-
-services:
-  backend:
-    image: storex-backend:v3
+ image: storex-backend:v3
     ports:
       - "8080:8080"
     environment:

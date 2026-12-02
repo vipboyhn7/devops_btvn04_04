@@ -1,4 +1,8 @@
 services:
-  backend:
-    image: alpine:latest
-    command: ["sh", "-c", "until nc -z postgres 5432; do sleep 1; done; echo \"Connected to postgres:5432 with user=$DB_USER\"; tail -f /dev/null"]
+  user_service:
+    image: hashicorp/http-echo:latest
+    command: ["-listen=:8081", "-text=Response from user_service (port 8081)"]
+
+  product_service:
+    image: hashicorp/http-echo:latest
+    command: ["-listen=:8082", "-text=Response from product_service (port 8082)"]
