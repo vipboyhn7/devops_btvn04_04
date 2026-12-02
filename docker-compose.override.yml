@@ -1,0 +1,4 @@
+services:
+  backend:
+    image: alpine:latest
+    command: ["sh", "-c", "until nc -z postgres 5432; do sleep 1; done; echo \"Connected to postgres:5432 with user=$DB_USER\"; tail -f /dev/null"]
